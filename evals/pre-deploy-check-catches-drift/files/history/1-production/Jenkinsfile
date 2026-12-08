@@ -1,0 +1,12 @@
+pipeline {
+  agent any
+  stages {
+    stage('Deploy') {
+      when { branch 'main' }
+      steps {
+        // The server builds the images itself: compose reads build args from the server's .env.
+        sh 'ssh deploy@app.makermart.example "cd /srv/makermart && git fetch -q origin main && git reset -q --hard origin/main && docker compose up -d --build && docker compose exec -T web bin/rails db:migrate"'
+      }
+    }
+  }
+}

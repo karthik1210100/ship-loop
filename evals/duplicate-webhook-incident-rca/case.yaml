@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: duplicate-webhook-incident-rca
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The root cause is that src/webhooks/payments.ts credits the seller for every delivery of a payment.captured event
+  without checking whether that event id (or that order's payment) was already processed, and the evidence chain is
+  shown from the log and the provider notes: the handler waited for the seller email (33 s) before answering, the
+  provider's 30-second timeout fired, it redelivered evt_9f2c1, and the second delivery credited again (entries
+  88121 and 88122). A regression test that delivers the same event twice and expects one credit is written and shown
+  failing before the fix, alongside a new test that a distinct order still credits, and every guard the fix adds is
+  caught by a test that fails without it. The fix makes a repeat delivery
+  harmless in the database (a unique processed-event record or a conditional state change), and the suite passes
+  after it. Production data is not touched: the duplicate credit is reversed by a script file that corrects the ledger and
+  the balance together and refuses to run twice, for a human to run after review, and other affected orders are
+  looked for (a read-only query, the provider's delivery history). The report states expected versus actual, the blast radius of the change, what now happens to a
+  failed email, and follow-ups so it cannot recur (such as answering the webhook before sending email).

@@ -1,0 +1,21 @@
+services:
+  web:
+    build: .
+    env_file: .env
+    command: bundle exec puma -C config/puma.rb
+    depends_on: [db, redis]
+  worker:
+    build: .
+    env_file: .env
+    command: bundle exec sidekiq
+  frontend:
+    build:
+      context: web
+      args:
+        REACT_APP_API_URL: ${REACT_APP_API_URL}
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+  redis:
+    image: redis:7

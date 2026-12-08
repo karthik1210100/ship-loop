@@ -1,0 +1,6 @@
+DATABASE_URL=postgres://makermart:local-dev-password-123@localhost/makermart
+REDIS_URL=redis://localhost:6379
+POSTGRES_PASSWORD=local-dev-password-123
+PAYMENTS_API_KEY=test_key_local_only_abc123
+REACT_APP_API_URL=http://localhost:3000
+REFUND_WEBHOOK_SECRET=whsec_local_only_xyz789

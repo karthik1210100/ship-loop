@@ -73,14 +73,17 @@ Fault chain, for a cross-component fault, marking the break: Browser → API →
 ```
 
 For an incident, add the timeline (UTC: started, detected, mitigated, resolved), the impact (users, money, records),
-and how it was detected.
+and how it was detected. Look for every other affected record before closing: the read-only query that finds the
+same pattern, gaps in ids or log lines, and the provider's delivery history; put the query in the report.
 
 ## 5. The fix
 
 1. The reproduction becomes the first failing test, in both directions: the bad case no longer does harm, the good
    case still works. Show it red.
 2. Then the fix, through red-green-build, and the normal review and gates.
-3. Repairing production data is a reviewed script or migration, run by a human. Agents do not write to production
+3. Repairing production data is a script file in the change folder, not a sentence in the report: it corrects
+   every side in one transaction (the ledger entry and the balance together), refuses to run twice, has a dry run
+   that prints what it would change, and is run by a human after review. Agents do not write to production
    (agent-guardrails denies it).
 
 ## 6. Make it not come back

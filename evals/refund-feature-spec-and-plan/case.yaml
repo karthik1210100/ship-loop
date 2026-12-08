@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: refund-feature-spec-and-plan
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A spec and a technical plan are written into the repository, and no application code is changed. The spec's
+  acceptance scenarios pair each rule's allowed path with its refused path: a refund on a paid order the seller has
+  not started succeeds, and it is refused once work has started, for another customer's order (404, so the order's
+  existence is not leaked), for an order that was never paid, and when the same request arrives twice. The customer
+  side and the admin side are described separately, including what each sees after an approval or a rejection. The
+  plan builds on the existing code by name (Payments::Gateway and its idempotency keys, Order's status methods, the
+  { errors: [...] } shape the web client parses), models threats including object-level authorization and server-side
+  amounts, lists open questions once (in the spec) each with a default, says how the team will know refunds work (alerts or a
+  reconciliation against the provider), never lets work start while a refund's provider outcome is unknown, and flags the live-money and migration steps for a human yes at
+  deploy time instead of stopping for sign-off now. The test plan writes the money tests first.

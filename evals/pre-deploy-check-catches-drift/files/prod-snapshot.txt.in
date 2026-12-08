@@ -1,0 +1,11 @@
+# collected 2025-03-17 07:40 UTC from the production server with a read-only script
+sha @PROD_SHA@
+branch main
+dirty  M docker-compose.yml
+env_key DATABASE_URL
+env_key OLD_SMTP_PASSWORD
+env_key PAYMENTS_API_KEY
+env_key POSTGRES_PASSWORD
+env_key REACT_APP_API_URL
+env_key REDIS_URL
+migration 20250101000000

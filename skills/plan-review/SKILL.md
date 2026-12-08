@@ -61,6 +61,8 @@ accessibility basics (labels, focus order, contrast).
 - Rollback: can the deploy be reverted without data loss? If a migration is irreversible, say so now: deploy-gates
   will stop for a human yes on it.
 - Backfills: batched, resumable, run by whom.
+- How we will know it works: the alert or metric for each failure mode and, where money moves, a reconciliation
+  against the provider (how often, run by whom, what a mismatch triggers).
 
 ## 5. Lock the plan
 
@@ -71,6 +73,10 @@ End `plan.md` with:
 
 and a **test list**: one line per behaviour the tests must pin, which test-matrix expands. Locked means the build
 follows it; a build that finds the plan wrong comes back here instead of improvising.
+
+Open questions stay in `spec.md`: the plan names the defaults it builds on and does not copy the list. In the reply,
+say in plain words what was written and which answers would change the plan; skill names are for agents, not for
+the reader.
 
 No human stop at this stage. Flag destructive migrations and live-money steps now, so the yes is asked for at
 deploy time with the facts in hand. If the diagram-conformance-gates skill is installed, the data-flow diagram can

@@ -77,4 +77,6 @@ For: <roles>  ·  Money: <live / sandbox / none>  ·  Personal data: <fields or 
   plan-review.
 - Do not stop for sign-off unless the facts or AGENTS.md say the project requires one (an "Approved by" line, say).
   A spec is not irreversible; the human checkpoint comes before anything that is.
-- Hand off to plan-review with the open questions and their defaults listed at the top of the plan.
+- Hand off to plan-review. The open questions live in the spec only; the plan names the defaults it builds on.
+- Tell the user in plain words what the spec decided and which open questions matter most. Skill names are for
+  agents, not for the reply.

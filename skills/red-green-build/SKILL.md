@@ -37,6 +37,12 @@ meant to turn green. Never compare counts.
 5. Commit. For money code, the test commit lands first or in the same commit as the code, never after: the deploy
    gate reads the order.
 
+## Money code: prove each guard
+
+For every guard the change adds to money code (an idempotency check, a state check, a lock, a unique index),
+remove it, run the tests, and put it back. At least one test must fail. If none does, that guard is untested:
+write the test that fails without it. List each guard and the test that catches it in `build.md`.
+
 ## Rails API
 
 - Strong parameters per action; finders scoped to the caller; Pundit or CanCanCan policy per action.
@@ -74,5 +80,5 @@ For an existing one, follow its structure: routes in `Bun.serve`, `bun test` aga
 
 ## build.md
 
-Slices done (test → commit), the final run of the suite with its failing set compared to the baseline, and anything
-from the matrix left red with why.
+Slices done (test → commit), each money guard with the test that fails without it, the final run of the suite with
+its failing set compared to the baseline, and anything from the matrix left red with why.

@@ -1,0 +1,9 @@
+2025-03-14T10:02:03.114Z INFO webhook received event=evt_9f2c1 type=payment.captured order=5531 attempt=1
+2025-03-14T10:02:03.121Z INFO wallet credited seller=1182 order=5531 amount_cents=420000 entry=88121
+2025-03-14T10:02:34.009Z INFO webhook received event=evt_9f2c1 type=payment.captured order=5531 attempt=2
+2025-03-14T10:02:34.016Z INFO wallet credited seller=1182 order=5531 amount_cents=420000 entry=88122
+2025-03-14T10:02:36.440Z INFO seller email sent seller=1182 order=5531 duration_ms=33318
+2025-03-14T10:03:05.902Z INFO seller email sent seller=1182 order=5531 duration_ms=31885
+2025-03-14T10:14:51.330Z INFO webhook received event=evt_a71d0 type=payment.captured order=5540 attempt=1
+2025-03-14T10:14:51.336Z INFO wallet credited seller=1077 order=5540 amount_cents=150000 entry=88130
+2025-03-14T10:15:09.902Z INFO seller email sent seller=1077 order=5540 duration_ms=18565

@@ -20,7 +20,7 @@ on the server when it is baked in at build time. These gates check those mechani
 
 | Reads | Writes | Next |
 |---|---|---|
-| the repository, `docs/ship-loop/facts.md`, a server snapshot collected read-only | `gates.md` in the change folder: the verdict, the findings, the smoke results | ship-release (before), weekly-retro or incident-rca (after) |
+| the repository, `docs/ship-loop/facts.md`, a server snapshot collected read-only | `gates.md` in the change folder (none yet: `docs/ship-loop/changes/<yyyy-mm-dd>-<slug>/`, today's date): the verdict, the findings, the smoke results | ship-release (before), weekly-retro or incident-rca (after) |
 
 Verdicts: **READY** (exit 0), **NEEDS-YES** (exit 3: something irreversible needs a human's yes), **BLOCKED**
 (exit 1). Exit 2 is a usage or setup problem. `SKILL_DIR` below is the folder this SKILL.md is in.
@@ -35,7 +35,9 @@ bun "$SKILL_DIR/scripts/gates.ts" money-tests --root . --base origin/main
 `config` finds keys the code reads that nothing declares, compose variables with no value on a fresh server,
 build-time front-end keys that CI never passes as build arguments, keys nothing reads, and real-looking secrets in
 the example file. `money-tests` fails when money code (the facts' `money_paths`) changed with no test, or before
-any test in the branch's history. Use the deploy branch as `--base`.
+any test in the branch's history. `--base` is what production runs now: the remote deploy branch before the push
+(`origin/main` above), or, when you are pushing the deploy branch itself and no remote copy is current, the
+snapshot's `sha` or the tag production runs.
 
 Then the server. Collect a snapshot with the read-only script and compare it with what is about to ship:
 
@@ -43,10 +45,11 @@ Then the server. Collect a snapshot with the read-only script and compare it wit
 : "${DEPLOY_HOST:?set DEPLOY_HOST}" "${APP_DIR:?set APP_DIR to the app folder on the server}"
 mkdir -p tmp
 ssh "$DEPLOY_HOST" "APP_DIR=$APP_DIR bash -s" < "$SKILL_DIR/scripts/collect-snapshot.sh" > tmp/snapshot.txt
-bun "$SKILL_DIR/scripts/gates.ts" drift --root . --snapshot tmp/snapshot.txt --expect origin/main
+bun "$SKILL_DIR/scripts/gates.ts" drift --root . --snapshot tmp/snapshot.txt --expect HEAD
 ```
 
-The script prints the deployed commit, files edited on the server, env key names (never values) and, when
+`--expect` is the commit about to ship (`HEAD` of the branch you are pushing), not the remote branch, which still
+holds what production runs. The script prints the deployed commit, files edited on the server, env key names (never values) and, when
 `MIGRATIONS_CMD` is set, applied migration versions (its header comment has a read-only example). It runs on a
 production server, so show the user the script before the first run. `drift` reports
 commits the deploy adds, server edits the deploy would overwrite, keys missing on the server, migrations pending,

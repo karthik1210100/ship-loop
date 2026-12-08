@@ -3,7 +3,7 @@ import { describe, expect, test } from "bun:test";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
-import { cleanup, repo, run, scripts } from "./helpers.ts";
+import { cleanup, repo, run, scripts, tempDir } from "./helpers.ts";
 
 const root = join(import.meta.dir, "..");
 const skills = readdirSync(scripts).filter((d) => statSync(join(scripts, d)).isDirectory()).sort();
@@ -176,4 +176,44 @@ describe("privacy: nothing private ships in this public repository", () => {
     }
     expect(hits).toEqual([]);
   });
+});
+
+describe("eval cases", () => {
+  const evals = join(root, "evals");
+  const cases = readdirSync(evals).filter((d) => statSync(join(evals, d)).isDirectory());
+
+  test("there are cases to run, and plugin.json points at them", () => {
+    expect(cases.length).toBeGreaterThanOrEqual(3);
+    expect(JSON.parse(read(root, ".claude-plugin", "plugin.json")).experimental.evals).toBe("evals");
+  });
+
+  for (const name of cases) {
+    test(`${name}: prompt, case.yaml, scaffold and graders are well formed`, () => {
+      const prompt = read(evals, name, "prompt.md");
+      const settings = frontmatter(prompt);
+      expect(Number(settings.max_turns)).toBeGreaterThan(0);
+      expect(Number(settings.timeout_seconds)).toBeGreaterThan(0);
+      expect(prompt.split(/\n---\n/).slice(1).join("").trim().length).toBeGreaterThan(50);
+      const caseYaml = read(evals, name, "case.yaml");
+      expect(caseYaml).toContain('schema_version: "1.1"');
+      expect(caseYaml).toMatch(new RegExp(`^name: ${name}$`, "m"));
+      expect(caseYaml).toMatch(/^expected_outcome: \|/m);
+      const scaffold = caseYaml.match(/scaffold_script:\s*(\S+)/)?.[1];
+      if (scaffold) expect(existsSync(join(evals, name, scaffold))).toBe(true);
+      const graders = readdirSync(join(evals, name, "graders")).filter((f) => f.endsWith(".md"));
+      expect(graders.length).toBeGreaterThan(0);
+      for (const file of graders) expect(frontmatter(read(evals, name, "graders", file))).toMatchObject({ type: "llm", focus: "trace", weight: "1" });
+    });
+
+    test(`${name}: the scaffold builds a git repository`, () => {
+      const where = tempDir();
+      try {
+        const r = run(["bash", join(evals, name, "place-files.sh")], { cwd: where });
+        expect(r.code).toBe(0);
+        expect(existsSync(join(where, ".git"))).toBe(true);
+      } finally {
+        cleanup(where);
+      }
+    });
+  }
 });
