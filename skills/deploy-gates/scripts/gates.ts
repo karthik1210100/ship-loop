@@ -93,10 +93,12 @@ interface Use {
 }
 
 function codeUses(root: string, facts: Facts): Use[] {
-  const files = facts.env_sources.code.flatMap((d) => walk(root, d)).filter((f) => CODE_FILE.test(f) && !matches(facts.test_paths, f));
+  // Code files, plus YAML that Rails renders through ERB (config/database.yml reading ENV["DATABASE_URL"]).
+  const files = facts.env_sources.code.flatMap((d) => walk(root, d)).filter((f) => (CODE_FILE.test(f) || /\.ya?ml$/.test(f)) && !matches(facts.test_paths, f));
   const uses: Use[] = [];
   for (const file of [...new Set(files)].sort()) {
     const text = read(root, file);
+    if (/\.ya?ml$/.test(file) && !text.includes("<%")) continue;
     for (const pattern of USE_PATTERNS) {
       for (const m of text.matchAll(pattern)) {
         const key = m[1]!;

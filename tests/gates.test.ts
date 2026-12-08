@@ -74,6 +74,18 @@ env_sources:
   });
 });
 
+describe("config: Rails reads keys inside config/*.yml through ERB", () => {
+  test("a key read in config/database.yml counts as used, and a missing one is reported", () => {
+    const root = keep(
+      repo({
+        ".env.example": "DATABASE_URL=\n",
+        "config/database.yml": "production:\n  url: <%= ENV[\"DATABASE_URL\"] %>\n  pool: <%= ENV.fetch(\"DB_POOL\") %>\n",
+      }),
+    );
+    expect(rules(checkConfig(root, loadFacts(root)).findings)).toEqual(["error missing-key DB_POOL"]);
+  });
+});
+
 describe("drift: what the server runs against what is about to ship", () => {
   const root = keep(
     repo({
