@@ -1,0 +1,15 @@
+{
+  "name": "ship-loop",
+  "description": "Agent skills for building web applications from idea to production: one job per skill, human checkpoints only where it matters.",
+  "owner": {
+    "name": "Karthikeyan",
+    "url": "https://github.com/karthik1210100"
+  },
+  "plugins": [
+    {
+      "name": "ship-loop",
+      "source": "./",
+      "description": "Spec, plan, test, build, review, QA, gate, ship, guard, investigate and look back: the whole loop for a web app, in twelve small skills."
+    }
+  ]
+}

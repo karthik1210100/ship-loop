@@ -1,0 +1,16 @@
+{
+  "name": "ship-loop",
+  "version": "1.0.0",
+  "description": "Twelve one-job agent skills that take a web app from idea to shipped and back: spec, plan review, test matrix, test-first build, diff review, QA, deploy gates, release, guardrails, incident RCA and retro.",
+  "author": {
+    "name": "Karthikeyan",
+    "url": "https://github.com/karthik1210100"
+  },
+  "homepage": "https://github.com/karthik1210100/ship-loop",
+  "repository": "https://github.com/karthik1210100/ship-loop",
+  "license": "MIT",
+  "keywords": ["agent-skills", "claude-code", "web-development", "tdd", "spec-driven-development", "code-review", "qa", "deployment", "guardrails", "incident-response", "rails", "react"],
+  "experimental": {
+    "evals": "evals"
+  }
+}

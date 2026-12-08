@@ -1,0 +1,15 @@
+{
+  "name": "ship-loop",
+  "private": true,
+  "type": "module",
+  "description": "Development tooling for the ship-loop agent skills. The skills' scripts themselves need only Bun.",
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "check": "bun run typecheck && bun test --randomize"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "typescript": "7.0.2"
+  }
+}
